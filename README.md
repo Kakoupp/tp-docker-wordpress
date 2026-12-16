@@ -176,8 +176,9 @@ SCREEN :
 <img width="633" height="51" alt="Capture d&#39;écran 2026-12-16 144753" src="https://github.com/user-attachments/assets/ed0da933-8a2d-4650-80f0-5eebe1aa9304" />
 <img width="795" height="472" alt="Capture d&#39;écran 2026-12-16 144801" src="https://github.com/user-attachments/assets/a587538b-dce1-4e00-a4ca-db1459f2d52d" />
 <img width="813" height="275" alt="Capture d&#39;écran 2026-12-16 144918" src="https://github.com/user-attachments/assets/e5a1af46-dc26-4708-a66c-8216da480158" />
+ <img width="547" height="88" alt="Capture d&#39;écran 2026-12-16 145233" src="https://github.com/user-attachments/assets/2e699107-7374-400a-b96b-a757e958ac9c" />
 
-## Étape 2 : Dockerfile
+Étape 2 : Dockerfile
 Ici il à fallut crée le Dockerfile
 
 COMMANDE :
@@ -188,7 +189,6 @@ FROM wordpress
 RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD curl -f http://localhost/ || exit 1
-  <img width="547" height="88" alt="Capture d&#39;écran 2026-12-16 145233" src="https://github.com/user-attachments/assets/2e699107-7374-400a-b96b-a757e958ac9c" />
 
 
 SCREEN :
@@ -196,89 +196,67 @@ SCREEN :
 <img width="806" height="441" alt="Capture d&#39;écran 2026-12-16 145219" src="https://github.com/user-attachments/assets/2a2e3a69-2c60-4e96-a6aa-d83618b6b11f" />
 <img width="867" height="170" alt="Capture d&#39;écran 2026-12-16 145247" src="https://github.com/user-attachments/assets/13b6f961-0859-4135-94a7-9f79181d2cce" />
 
+Étape 3 : Construire l'image
+Ici il à fallut crée l'image de mon docker WordPress
 
-## Étape 3 : Construire l'image
-```bash
-docker build -t my-wordpress .
-```
-(À COMPLÉTER : rôle de `-t` et du `.`)
+COMMANDE :
+sudo docker build -t my-wordpress .
 
-![Build](screenshots/03-build.png)
+SCREEN :
+<img width="813" height="305" alt="Capture d&#39;écran 2026-12-16 145747" src="https://github.com/user-attachments/assets/ead7ece8-c314-4358-986c-3eeb04cd845a" />
 
-## Étape 4 : Relancer MySQL avec le .env
-```bash
-docker rm -f wordpress mysql
-docker run -d --name mysql --network wp-net \
-  -v mysql_data:/var/lib/mysql \
-  --env-file .env \
-  mysql:8.0
-```
-`--env-file .env` remplace tous les `-e`.
+Étape 5 : Lancer WordPress (restart policy + limite mémoire)
+Ici il a fallut crée le restart policy ainsi que la limite de mémoire
 
-![MySQL](screenshots/04-run-mysql.png)
+COMMANDE :
+RESTART POLICY >>>> sudo docker run -d --name wordpress --network wp-net -v wp_data:/var/www/html -p 3000:80 --env-file .env --restart unless-stopped --memory 512m my-wordpress
 
-## Étape 5 : Lancer WordPress (restart policy + limite mémoire)
-```bash
-docker run -d --name wordpress --network wp-net \
-  -v wp_data:/var/www/html \
-  -p 3000:80 \
-  --env-file .env \
-  --restart unless-stopped \
-  --memory 512m \
-  my-wordpress
-```
-| Option | Rôle |
-|---|---|
-| `--restart unless-stopped` | (À COMPLÉTER) |
-| `--memory 512m` | (À COMPLÉTER) |
-| `my-wordpress` | (À COMPLÉTER) |
+LIMITE MEMOIRE >>>> sudo docker stats --no-stream wordpress
 
-![WordPress](screenshots/05-run-wordpress.png)
+SCREEN :
+<img width="882" height="185" alt="Capture d&#39;écran 2026-12-16 150959" src="https://github.com/user-attachments/assets/d45558be-dbb6-4f69-b96b-ae26e3566015" />
 
-## Étape 6 : Vérifications
+Étape 6 : Vérifications
+Ici il à fallut vérifié le Réseau, healthy docker, restart policy et la limite mémoire.
 
-### Health check
-```bash
+RESEAU DOCKER :
+
+COMMANDE :
+sudo docker network inspect wp-net
+
+SCREEN :
+<img width="1077" height="436" alt="Capture d&#39;écran 2026-12-16 152539" src="https://github.com/user-attachments/assets/ccc07153-c893-420b-a6f5-3ed15cde997a" />
+<img width="1200" height="575" alt="Capture d&#39;écran 2026-12-16 152553" src="https://github.com/user-attachments/assets/3b857a00-dd25-4a9b-bdf4-9857ba5deef7" />
+
+HEALTHY DOCKER :
+
+COMMANDE : 
 docker ps
-docker inspect --format '{{.State.Health.Status}}' wordpress
-```
-Résultat : `healthy`.
+sudo docker inspect --format '{{.State.Health.Status}}' wordpress
 
-![Health](screenshots/06-healthy.png)
+SCREEN :
+<img width="805" height="471" alt="image" src="https://github.com/user-attachments/assets/ac31e4a7-b69a-4556-92a6-7d1383db234f" />
 
-### Restart policy
-```bash
-docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' wordpress
-docker kill wordpress
-docker ps
-```
-(À COMPLÉTER : ce que vous avez observé après le `kill`)
+RESTART POLICY :
 
-![Restart](screenshots/07-restart.png)
+COMMANDE :
+sudo docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' wordpress
 
-### Limite mémoire
-```bash
-docker stats --no-stream wordpress
-```
-La colonne LIMIT affiche 512MiB.
+SCREEN :
+<img width="812" height="75" alt="Capture d&#39;écran 2026-12-16 152216" src="https://github.com/user-attachments/assets/bae38d3a-d2a4-4056-979a-d2ad06af77b8" />
 
-![Mémoire](screenshots/08-memory.png)
+LIMITE MEMOIRE :
 
-### Inspection du réseau
-```bash
-docker network inspect wp-net
-```
-On voit les deux conteneurs `mysql` et `wordpress` avec leur adresse IP
-dans la section `Containers`.
+COMMANDE :
+sudo docker stats --no-stream wordpress
+sudo docker inspect --format '{{.HostConfig.Memory}}' wordpress
 
-![Réseau](screenshots/09-network.png)
-
-## Résultat final
-![WordPress fonctionnel](screenshots/10-final.png)
+SCREEN :
+<img width="811" height="118" alt="Capture d&#39;écran 2026-12-16 152428" src="https://github.com/user-attachments/assets/c6b2fa6a-72e0-4e4f-90e5-6b770a1945e9" />
 
 ERREUR RENCONTREE : 
 
-ERREUR 1 :
+ERREUR 1 : ETAPE 2
 Lors de la vérification du site WordPress, j'ai rencontré une erreur de connexion
 
 SCREEN ERREUR :
@@ -289,4 +267,14 @@ Comme une erreur venais de la DATABASE, je me suis demandé si je m'étais pas t
 
 SCREEN SOLUTION : 
 <img width="527" height="460" alt="image" src="https://github.com/user-attachments/assets/e9ebd5d4-b090-4d21-9c45-8cfe6525e592" />
+
+ERREUR 2 : ETAPE 2
+Lors de la création de l'image j'ai mal orthographié plusieurs fois les commandes dans le Dockerfiles ce qui ma donnée des erreur. mais a été corrigé.
+
+SCREEN SOUCI :
+<img width="862" height="512" alt="Capture d&#39;écran 2026-12-16 145344" src="https://github.com/user-attachments/assets/b5809f14-aaa8-42ee-9391-f158dc1ec837" />
+<img width="826" height="273" alt="Capture d&#39;écran 2026-12-16 145538" src="https://github.com/user-attachments/assets/8e2483b2-1b64-4bae-8b73-5eeaec9ecf9c" />
+
+
+
 
