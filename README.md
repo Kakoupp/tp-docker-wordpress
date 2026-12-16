@@ -36,7 +36,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 2 : Lancer MySQL
-Ici il à fallut crée un conteneur et les volumes et le mdp de Mysql
+Ici il a fallu crée un conteneur et les volumes et le mdp de Mysql
 
 COMMANDE : 
 (docker run -d --name mysql --network wp-net \
@@ -70,7 +70,7 @@ ERREUR SCREEN :
 ..........................................................................................................................................................................
 
 Étape 3 : Lancer WordPress
-Ici il à fallut crée le conteneur WordPress.
+Ici il a fallu crée le conteneur WordPress.
 
 COMMANDE EXPLICATION :
 docker run -d --name wordpress --network wp-net \
@@ -118,7 +118,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 5 : Arrêter puis supprimer les conteneurs
-Ici pour le test de sauvegarde des donnée persistante, il à fallut supprimer les docker et vérifié que les volume y sont encore mais plus les docker.
+Ici pour le test de sauvegarde des donnée persistante, il a fallu supprimer les docker et vérifié que les volume y sont encore mais plus les docker.
 
 COMMANDE :
 docker stop wordpress mysql
@@ -133,7 +133,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 6 : Relancer et vérifier
-Ici il à fallut recrée les docker et vérifié que tout refonctionne comme avant.
+Ici il a fallu recrée les docker et vérifié que tout refonctionne comme avant.
 
 COMMANDE :
 
@@ -184,7 +184,7 @@ tp2/
 ..........................................................................................................................................................................
 
 Étape 1 : Fichier .env (mots de passe)
-Ici il a fallut crée le dossier du tp et le fichier .env ou l'on met tout nos accès à MySQL et Wordpress
+Ici il a fallu crée le dossier du tp et le fichier .env ou l'on met tout nos accès à MySQL et Wordpress
 
 COMMANDE :
 mkdir tp2 && cd tp2
@@ -210,7 +210,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 2 : Dockerfile
-Ici il à fallut crée le Dockerfile
+Ici il a fallu crée le Dockerfile
 
 COMMANDE :
 nano Dockerfile
@@ -231,7 +231,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 3 : Construire l'image
-Ici il à fallut crée l'image de mon docker WordPress
+Ici il a fallu crée l'image de mon docker WordPress
 
 COMMANDE :
 sudo docker build -t my-wordpress .
@@ -243,7 +243,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 4 : Lancer WordPress (restart policy + limite mémoire)
-Ici il a fallut crée le restart policy ainsi que la limite de mémoire
+Ici il a fallu crée le restart policy ainsi que la limite de mémoire
 
 COMMANDE :
 RESTART POLICY >>>> sudo docker run -d --name wordpress --network wp-net -v wp_data:/var/www/html -p 3000:80 --env-file .env --restart unless-stopped --memory 512m my-wordpress
@@ -257,7 +257,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 5 : Vérifications
-Ici il à fallut vérifié le Réseau, healthy docker, restart policy et la limite mémoire.
+Ici il a fallu vérifié le Réseau, healthy docker, restart policy et la limite mémoire.
 
 RESEAU DOCKER :
 
@@ -414,7 +414,7 @@ SCREEN :
 ..........................................................................................................................................................................
 
 Étape 3 : Arrêter la stack
-Ici il a fallut arrêter le docker
+Ici il a fallu arrêter le docker
 
 COMMANDE : 
 docker compose down
