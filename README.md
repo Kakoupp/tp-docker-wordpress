@@ -23,6 +23,7 @@ conteneurs.
 - Ubuntu 24.04
 - Docker installé via `sudo apt install docker.io`
 
+..........................................................................................................................................................................
 Étape 1 : Créer le réseau
 
 Ici le réseau a été crée via cette commande :
@@ -32,6 +33,7 @@ SCREEN :
 
 <img width="813" height="167" alt="Capture d&#39;écran 2026-12-16 121955" src="https://github.com/user-attachments/assets/22538ef1-43b4-4e65-a798-d3e361a74e4d" />
 
+..........................................................................................................................................................................
 Étape 2 : Lancer MySQL
 Ici il à fallut crée un conteneur et les volumes et le mdp de Mysql
 
@@ -64,6 +66,7 @@ ERREUR SCREEN :
 
 <img width="981" height="412" alt="Capture d&#39;écran 2026-12-16 124237" src="https://github.com/user-attachments/assets/adc4a4db-e908-4311-b7a2-b23a32e981fe" />
 
+..........................................................................................................................................................................
 Étape 3 : Lancer WordPress
 Ici il à fallut crée le conteneur WordPress.
 
@@ -96,6 +99,7 @@ VERIFICATION RESEAUX ET DOCKER MySQL et Wordpress:
 <img width="968" height="467" alt="Capture d&#39;écran 2026-12-16 124251" src="https://github.com/user-attachments/assets/e6743529-d926-4fd7-91da-6d3a501b938d" />
 <img width="975" height="202" alt="Capture d&#39;écran 2026-12-16 124310" src="https://github.com/user-attachments/assets/f4e94515-8aa9-41c1-b0f1-cad9efed4f2a" />
 
+..........................................................................................................................................................................
 Étape 4 : Installer WordPress et créer un article
 
 Ici je suis aller sur une page web et j'ai lancée cette recherche : http://localhost:3000.
@@ -108,6 +112,7 @@ SCREEN :
 <img width="792" height="360" alt="Capture d&#39;écran 2026-12-16 124955" src="https://github.com/user-attachments/assets/f53e18a8-0b97-48d8-80ab-9f0f15a948f4" />
 <img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/06c523f5-ff13-4b2a-a924-45262a83f11e" />
 
+..........................................................................................................................................................................
 Étape 5 : Arrêter puis supprimer les conteneurs
 Ici pour le test de sauvegarde des donnée persistante, il à fallut supprimer les docker et vérifié que les volume y sont encore mais plus les docker.
 
@@ -121,6 +126,7 @@ SCREEN :
 
 <img width="968" height="503" alt="Capture d&#39;écran 2026-12-16 124637" src="https://github.com/user-attachments/assets/5f7fb516-73b4-4be4-9e56-c31b2255ccaa" />
 
+..........................................................................................................................................................................
 Étape 6 : Relancer et vérifier
 Ici il à fallut recrée les docker et vérifié que tout refonctionne comme avant.
 
@@ -134,6 +140,7 @@ VERIFICATION :
 <img width="1033" height="817" alt="Capture d&#39;écran 2026-12-16 125208" src="https://github.com/user-attachments/assets/2b9060c5-1b9e-4a8b-abd6-bfe0153bd15c" />
 <img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/7ef17c6b-05ea-4088-bbf0-535f06634c04" />
 
+..........................................................................................................................................................................
 ERREUR RENCONTREE :
 
 ERREUR 1 :
@@ -168,6 +175,7 @@ tp2/
 └── .gitignore
 ```
 
+..........................................................................................................................................................................
 Étape 1 : Fichier .env (mots de passe)
 Ici il a fallut crée le dossier du tp et le fichier .env ou l'on met tout nos accès à MySQL et Wordpress
 
@@ -192,6 +200,7 @@ SCREEN :
 <img width="813" height="275" alt="Capture d&#39;écran 2026-12-16 144918" src="https://github.com/user-attachments/assets/e5a1af46-dc26-4708-a66c-8216da480158" />
  <img width="547" height="88" alt="Capture d&#39;écran 2026-12-16 145233" src="https://github.com/user-attachments/assets/2e699107-7374-400a-b96b-a757e958ac9c" />
 
+..........................................................................................................................................................................
 Étape 2 : Dockerfile
 Ici il à fallut crée le Dockerfile
 
@@ -211,6 +220,7 @@ SCREEN :
 <img width="806" height="441" alt="Capture d&#39;écran 2026-12-16 145219" src="https://github.com/user-attachments/assets/2a2e3a69-2c60-4e96-a6aa-d83618b6b11f" />
 <img width="867" height="170" alt="Capture d&#39;écran 2026-12-16 145247" src="https://github.com/user-attachments/assets/13b6f961-0859-4135-94a7-9f79181d2cce" />
 
+..........................................................................................................................................................................
 Étape 3 : Construire l'image
 Ici il à fallut crée l'image de mon docker WordPress
 
@@ -221,7 +231,8 @@ SCREEN :
 
 <img width="813" height="305" alt="Capture d&#39;écran 2026-12-16 145747" src="https://github.com/user-attachments/assets/ead7ece8-c314-4358-986c-3eeb04cd845a" />
 
-Étape 5 : Lancer WordPress (restart policy + limite mémoire)
+..........................................................................................................................................................................
+Étape 4 : Lancer WordPress (restart policy + limite mémoire)
 Ici il a fallut crée le restart policy ainsi que la limite de mémoire
 
 COMMANDE :
@@ -233,7 +244,8 @@ SCREEN :
 
 <img width="882" height="185" alt="Capture d&#39;écran 2026-12-16 150959" src="https://github.com/user-attachments/assets/d45558be-dbb6-4f69-b96b-ae26e3566015" />
 
-Étape 6 : Vérifications
+..........................................................................................................................................................................
+Étape 5 : Vérifications
 Ici il à fallut vérifié le Réseau, healthy docker, restart policy et la limite mémoire.
 
 RESEAU DOCKER :
@@ -275,6 +287,7 @@ SCREEN :
 
 <img width="811" height="118" alt="Capture d&#39;écran 2026-12-16 152428" src="https://github.com/user-attachments/assets/c6b2fa6a-72e0-4e4f-90e5-6b770a1945e9" />
 
+..........................................................................................................................................................................
 ERREUR RENCONTREE : 
 
 ERREUR 1 : ETAPE 2
