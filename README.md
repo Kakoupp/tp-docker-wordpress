@@ -43,12 +43,12 @@ COMMANDE :
   mysql:8.0)
 
   EXPLICATION :
-docker run -d : crée et démarre le conteneur en arrière-plan.
---name mysql : lui donne le nom mysql (WordPress s'en servira pour le trouver).
---network wp-net : le met sur votre réseau.
--v mysql_data:/var/lib/mysql : garde les données de MySQL dans un volume.
--e ... : réglages de MySQL (mot de passe admin, base wordpress, utilisateur wpuser et son mot de passe).
-mysql:8.0 : l'image utilisée, version 8.0.
+  docker run -d : crée et démarre le conteneur en arrière-plan.
+  --name mysql : lui donne le nom mysql (WordPress s'en servira pour le trouver).
+  --network wp-net : le met sur votre réseau.
+  -v mysql_data:/var/lib/mysql : garde les données de MySQL dans un volume.
+  -e ... : réglages de MySQL (mot de passe admin, base wordpress, utilisateur wpuser et son mot de passe).
+  mysql:8.0 : l'image utilisée, version 8.0.
 
   SCREEN : 
   <img width="976" height="502" alt="Capture d&#39;écran 2026-12-16 124229" src="https://github.com/user-attachments/assets/64df0052-8484-4a7e-8f64-5e8d8fe6db16" />
