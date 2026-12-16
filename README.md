@@ -411,6 +411,7 @@ SCREEN :
 
 <img width="810" height="207" alt="Capture d&#39;écran 2026-12-16 162255" src="https://github.com/user-attachments/assets/2d7630c1-5ed5-4186-a8bb-d450e05c2d30" />
 
+..........................................................................................................................................................................
 
 Étape 3 : Arrêter la stack
 Ici il a fallut arrêter le docker
@@ -421,6 +422,8 @@ docker compose down
 SCREEN :
 
 <img width="815" height="340" alt="image" src="https://github.com/user-attachments/assets/fd694b91-9699-449b-9a9e-8db5079a0606" />
+
+..........................................................................................................................................................................
 
 ERREUR RENCONTREE : 
 
