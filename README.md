@@ -18,36 +18,47 @@ conteneurs.
 - Docker installé via `sudo apt install docker.io`
 
 Étape 1 : Créer le réseau
-Ici le réseau a été crée via cette commande :
 
+Ici le réseau a été crée via cette commande :
 (docker network create wp-net)
 
 SCREEN :
 <img width="813" height="167" alt="Capture d&#39;écran 2026-12-16 121955" src="https://github.com/user-attachments/assets/22538ef1-43b4-4e65-a798-d3e361a74e4d" />
 
 Étape 2 : Lancer MySQL
-```bash
-docker run -d --name mysql --network wp-net \
+Ici il à fallut crée un conteneur et les volumes et le mdp de Mysql
+
+COMMANDE : 
+(docker run -d --name mysql --network wp-net \
   -v mysql_data:/var/lib/mysql \
   -e MYSQL_ROOT_PASSWORD=<mot_de_passe> \
   -e MYSQL_DATABASE=wordpress \
   -e MYSQL_USER=wpuser \
   -e MYSQL_PASSWORD=<mot_de_passe> \
-  mysql:8.0
-```
-| Option | Rôle |
-|---|---|
-| `-d` | (À COMPLÉTER) |
-| `--name mysql` | (À COMPLÉTER) |
-| `--network wp-net` | (À COMPLÉTER) |
-| `-v mysql_data:/var/lib/mysql` | (À COMPLÉTER) |
-| `-e ...` | (À COMPLÉTER) |
+  mysql:8.0)
 
-![MySQL](screenshots/02-mysql.png)
-![Logs MySQL](screenshots/03-mysql-logs.png)
+  EXPLICATION :
+docker run -d : crée et démarre le conteneur en arrière-plan.
+--name mysql : lui donne le nom mysql (WordPress s'en servira pour le trouver).
+--network wp-net : le met sur votre réseau.
+-v mysql_data:/var/lib/mysql : garde les données de MySQL dans un volume.
+-e ... : réglages de MySQL (mot de passe admin, base wordpress, utilisateur wpuser et son mot de passe).
+mysql:8.0 : l'image utilisée, version 8.0.
 
-## Étape 3 : Lancer WordPress
-```bash
+  SCREEN : 
+  <img width="976" height="502" alt="Capture d&#39;écran 2026-12-16 124229" src="https://github.com/user-attachments/assets/64df0052-8484-4a7e-8f64-5e8d8fe6db16" />
+
+ERREUR RENCONTRE :
+Lors du lancement de la commande la 1er fois, la console est resté bloqué sur la cr"ation du docker.
+mais cela ne ma pas bloquer pour la suite, le docker était up quand j'ai ouvert un deuxième terminal.
+
+ERREUR SCREEN :
+<img width="981" height="412" alt="Capture d&#39;écran 2026-12-16 124237" src="https://github.com/user-attachments/assets/adc4a4db-e908-4311-b7a2-b23a32e981fe" />
+
+Étape 3 : Lancer WordPress
+Ici il à fallut crée le conteneur WordPress.
+
+COMMANDE :
 docker run -d --name wordpress --network wp-net \
   -v wp_data:/var/www/html \
   -p 3000:80 \
@@ -56,10 +67,10 @@ docker run -d --name wordpress --network wp-net \
   -e WORDPRESS_DB_PASSWORD=<mot_de_passe> \
   -e WORDPRESS_DB_NAME=wordpress \
   wordpress
-```
-Explication de `-p 3000:80` et de `WORDPRESS_DB_HOST=mysql` : (À COMPLÉTER)
+  
+COMMANDE : 
 
-![WordPress](screenshots/04-wordpress.png)
+SCREEN :
 
 ## Étape 4 : Installer WordPress et créer un article
 Accès via `http://localhost:3000`.
