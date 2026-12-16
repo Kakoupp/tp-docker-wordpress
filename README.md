@@ -1,6 +1,10 @@
 tp-docker-wordpress
 
-TP Docker Niveau 1 : WordPress + MySQL en CLI
+.....................................................................................
+
+TP Docker Niveau 1 : NOVICE : WordPress + MySQL en CLI
+
+.....................................................................................
 
 > Objectif
 Déployer WordPress et MySQL avec Docker en ligne de commande, sur un réseau
@@ -131,3 +135,159 @@ L'ajout systématique de « sudo » au début de chaque commande a permis de ré
 ERREUR 2 :
 J'ai rencontré un souci lié à une mauvaise orthographe de « WordPress ». La correction de l'orthographe a permis de résoudre le problème.
 <img width="961" height="255" alt="Capture d&#39;écran 2026-12-16 124440" src="https://github.com/user-attachments/assets/78690f50-e4ae-44e3-88f9-c1699ae3607f" />
+
+.....................................................................................
+
+TP Docker Niveau 2 : ENGINEER
+
+.....................................................................................
+
+Objectif
+Améliorer le déploiement WordPress + MySQL du niveau 1 : image personnalisée
+avec Dockerfile, health check, restart policy, limite mémoire, inspection du
+réseau et mots de passe dans un fichier `.env`.
+
+Structure du projet
+```
+tp2/
+├── Dockerfile
+├── .env            (non publié, ignoré par git)
+├── .env.example    (valeurs d'exemple)
+└── .gitignore
+```
+
+Étape 1 : Fichier .env (mots de passe)
+Ici il a fallut crée le dossier du tp et le fichier .env ou l'on met tout nos accès à MySQL et Wordpress
+
+COMMANDE :
+mkdir tp2 && cd tp2
+nano .env
+
+CONTENUE .ENV :
+MYSQL_ROOT_PASSWORD=changeme
+MYSQL_DATABASE=wordpress
+MYSQL_USER=wpuser
+MYSQL_PASSWORD=changeme
+WORDPRESS_DB_HOST=mysql
+WORDPRESS_DB_USER=wpuser
+WORDPRESS_DB_PASSWORD=changeme
+WORDPRESS_DB_NAME=wordpress
+
+SCREEN :
+<img width="633" height="51" alt="Capture d&#39;écran 2026-12-16 144753" src="https://github.com/user-attachments/assets/ed0da933-8a2d-4650-80f0-5eebe1aa9304" />
+<img width="795" height="472" alt="Capture d&#39;écran 2026-12-16 144801" src="https://github.com/user-attachments/assets/a587538b-dce1-4e00-a4ca-db1459f2d52d" />
+<img width="813" height="275" alt="Capture d&#39;écran 2026-12-16 144918" src="https://github.com/user-attachments/assets/e5a1af46-dc26-4708-a66c-8216da480158" />
+
+## Étape 2 : Dockerfile
+Ici il à fallut crée le Dockerfile
+
+COMMANDE :
+nano Dockerfile
+
+CONTENU DOCKERFILE :
+FROM wordpress
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD curl -f http://localhost/ || exit 1
+  <img width="547" height="88" alt="Capture d&#39;écran 2026-12-16 145233" src="https://github.com/user-attachments/assets/2e699107-7374-400a-b96b-a757e958ac9c" />
+
+
+SCREEN :
+<img width="641" height="51" alt="Capture d&#39;écran 2026-12-16 144955" src="https://github.com/user-attachments/assets/a3061715-a1c0-4c54-a57f-4beaab525dcb" />
+<img width="806" height="441" alt="Capture d&#39;écran 2026-12-16 145219" src="https://github.com/user-attachments/assets/2a2e3a69-2c60-4e96-a6aa-d83618b6b11f" />
+<img width="867" height="170" alt="Capture d&#39;écran 2026-12-16 145247" src="https://github.com/user-attachments/assets/13b6f961-0859-4135-94a7-9f79181d2cce" />
+
+
+## Étape 3 : Construire l'image
+```bash
+docker build -t my-wordpress .
+```
+(À COMPLÉTER : rôle de `-t` et du `.`)
+
+![Build](screenshots/03-build.png)
+
+## Étape 4 : Relancer MySQL avec le .env
+```bash
+docker rm -f wordpress mysql
+docker run -d --name mysql --network wp-net \
+  -v mysql_data:/var/lib/mysql \
+  --env-file .env \
+  mysql:8.0
+```
+`--env-file .env` remplace tous les `-e`.
+
+![MySQL](screenshots/04-run-mysql.png)
+
+## Étape 5 : Lancer WordPress (restart policy + limite mémoire)
+```bash
+docker run -d --name wordpress --network wp-net \
+  -v wp_data:/var/www/html \
+  -p 3000:80 \
+  --env-file .env \
+  --restart unless-stopped \
+  --memory 512m \
+  my-wordpress
+```
+| Option | Rôle |
+|---|---|
+| `--restart unless-stopped` | (À COMPLÉTER) |
+| `--memory 512m` | (À COMPLÉTER) |
+| `my-wordpress` | (À COMPLÉTER) |
+
+![WordPress](screenshots/05-run-wordpress.png)
+
+## Étape 6 : Vérifications
+
+### Health check
+```bash
+docker ps
+docker inspect --format '{{.State.Health.Status}}' wordpress
+```
+Résultat : `healthy`.
+
+![Health](screenshots/06-healthy.png)
+
+### Restart policy
+```bash
+docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' wordpress
+docker kill wordpress
+docker ps
+```
+(À COMPLÉTER : ce que vous avez observé après le `kill`)
+
+![Restart](screenshots/07-restart.png)
+
+### Limite mémoire
+```bash
+docker stats --no-stream wordpress
+```
+La colonne LIMIT affiche 512MiB.
+
+![Mémoire](screenshots/08-memory.png)
+
+### Inspection du réseau
+```bash
+docker network inspect wp-net
+```
+On voit les deux conteneurs `mysql` et `wordpress` avec leur adresse IP
+dans la section `Containers`.
+
+![Réseau](screenshots/09-network.png)
+
+## Résultat final
+![WordPress fonctionnel](screenshots/10-final.png)
+
+ERREUR RENCONTREE : 
+
+ERREUR 1 :
+Lors de la vérification du site WordPress, j'ai rencontré une erreur de connexion
+
+SCREEN ERREUR :
+<img width="882" height="602" alt="Capture d&#39;écran 2026-12-16 150336" src="https://github.com/user-attachments/assets/65d494e2-6f69-423d-b0e3-fc9068af726e" />
+
+SOLUTION :
+Comme une erreur venais de la DATABASE, je me suis demandé si je m'étais pas trompé lors de la saisie des mdp du .env, et après vérification c'étais bien ça, donc je les corrigé et cela à refonctionner.
+
+SCREEN SOLUTION : 
+<img width="527" height="460" alt="image" src="https://github.com/user-attachments/assets/e9ebd5d4-b090-4d21-9c45-8cfe6525e592" />
+
