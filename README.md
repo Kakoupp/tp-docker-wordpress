@@ -123,8 +123,11 @@ VERIFICATION :
 
 ERREUR RENCONTREE
 
-J'ai rencontrée une erreur ou je ne m'était pas 
-## Conclusion
-(2-3 phrases : ce que vous avez compris sur les volumes et les réseaux.)
+ERREUR 1 :
+J'ai rencontré une erreur car j'oubliais parfois d'ajouter « sudo » au début de certaines commandes. 
+Cela m'empêchait d'effectuer certaines opérations. 
+L'ajout systématique de « sudo » au début de chaque commande a permis de résoudre le problème.
 
-> Les mots de passe sont des exemples, remplacez-les par les vôtres.
+ERREUR 2 :
+J'ai rencontré un souci lié à une mauvaise orthographe de « WordPress ». La correction de l'orthographe a permis de résoudre le problème.
+<img width="961" height="255" alt="Capture d&#39;écran 2026-12-16 124440" src="https://github.com/user-attachments/assets/78690f50-e4ae-44e3-88f9-c1699ae3607f" />
