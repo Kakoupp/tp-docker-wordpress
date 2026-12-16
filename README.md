@@ -51,6 +51,7 @@ COMMANDE :
   mysql:8.0 : l'image utilisée, version 8.0.
 
   SCREEN : 
+  
   <img width="976" height="502" alt="Capture d&#39;écran 2026-12-16 124229" src="https://github.com/user-attachments/assets/64df0052-8484-4a7e-8f64-5e8d8fe6db16" />
 
 ERREUR RENCONTRE :
@@ -58,6 +59,7 @@ Lors du lancement de la commande la 1er fois, la console est resté bloqué sur 
 mais cela ne ma pas bloquer pour la suite, le docker était up quand j'ai ouvert un deuxième terminal.
 
 ERREUR SCREEN :
+
 <img width="981" height="412" alt="Capture d&#39;écran 2026-12-16 124237" src="https://github.com/user-attachments/assets/adc4a4db-e908-4311-b7a2-b23a32e981fe" />
 
 Étape 3 : Lancer WordPress
@@ -83,10 +85,12 @@ COMMANDE EXPLICATION :
 Les autres -e : utilisateur, mot de passe et base, identiques à ceux de MySQL.
 
 SCREEN :
+
 <img width="962" height="435" alt="Capture d&#39;écran 2026-12-16 124301" src="https://github.com/user-attachments/assets/cbea8268-8625-46c1-82ef-d57f7cd11649" />
 
 
 VERIFICATION RESEAUX ET DOCKER MySQL et Wordpress: 
+
 <img width="968" height="467" alt="Capture d&#39;écran 2026-12-16 124251" src="https://github.com/user-attachments/assets/e6743529-d926-4fd7-91da-6d3a501b938d" />
 <img width="975" height="202" alt="Capture d&#39;écran 2026-12-16 124310" src="https://github.com/user-attachments/assets/f4e94515-8aa9-41c1-b0f1-cad9efed4f2a" />
 
@@ -96,6 +100,7 @@ Ici je suis aller sur une page web et j'ai lancée cette recherche : http://loca
 Puis j'ai installer WordPress et crée un article.
 
 SCREEN :
+
 <img width="1015" height="762" alt="Capture d&#39;écran 2026-12-16 124349" src="https://github.com/user-attachments/assets/8135f4b7-c381-4de0-a659-a9fc20cda8c3" />
 <img width="787" height="723" alt="Capture d&#39;écran 2026-12-16 124928" src="https://github.com/user-attachments/assets/6680a6da-918f-45ce-ad12-a58180be1afd" />
 <img width="792" height="360" alt="Capture d&#39;écran 2026-12-16 124955" src="https://github.com/user-attachments/assets/f53e18a8-0b97-48d8-80ab-9f0f15a948f4" />
@@ -111,12 +116,14 @@ docker ps -a
 docker volume ls
 
 SCREEN :
+
 <img width="968" height="503" alt="Capture d&#39;écran 2026-12-16 124637" src="https://github.com/user-attachments/assets/5f7fb516-73b4-4be4-9e56-c31b2255ccaa" />
 
 Étape 6 : Relancer et vérifier
 Ici il à fallut recrée les docker et vérifié que tout refonctionne comme avant.
 
 COMMANDE :
+
 <img width="973" height="456" alt="Capture d&#39;écran 2026-12-16 124731" src="https://github.com/user-attachments/assets/579f510e-7d2a-4df6-8b7d-73237497d6de" />
 <img width="991" height="122" alt="Capture d&#39;écran 2026-12-16 124739" src="https://github.com/user-attachments/assets/fb5d2eb7-5815-40ee-907a-6bce93be176c" />
 <img width="981" height="318" alt="Capture d&#39;écran 2026-12-16 124750" src="https://github.com/user-attachments/assets/a65e6f7d-c8cb-4b66-baa8-2c387b6e2c98" />
@@ -134,6 +141,7 @@ L'ajout systématique de « sudo » au début de chaque commande a permis de ré
 
 ERREUR 2 :
 J'ai rencontré un souci lié à une mauvaise orthographe de « WordPress ». La correction de l'orthographe a permis de résoudre le problème.
+
 <img width="961" height="255" alt="Capture d&#39;écran 2026-12-16 124440" src="https://github.com/user-attachments/assets/78690f50-e4ae-44e3-88f9-c1699ae3607f" />
 
 .....................................................................................
@@ -174,6 +182,7 @@ WORDPRESS_DB_PASSWORD=changeme
 WORDPRESS_DB_NAME=wordpress
 
 SCREEN :
+
 <img width="633" height="51" alt="Capture d&#39;écran 2026-12-16 144753" src="https://github.com/user-attachments/assets/ed0da933-8a2d-4650-80f0-5eebe1aa9304" />
 <img width="795" height="472" alt="Capture d&#39;écran 2026-12-16 144801" src="https://github.com/user-attachments/assets/a587538b-dce1-4e00-a4ca-db1459f2d52d" />
 <img width="813" height="275" alt="Capture d&#39;écran 2026-12-16 144918" src="https://github.com/user-attachments/assets/e5a1af46-dc26-4708-a66c-8216da480158" />
@@ -193,6 +202,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
 
 
 SCREEN :
+
 <img width="641" height="51" alt="Capture d&#39;écran 2026-12-16 144955" src="https://github.com/user-attachments/assets/a3061715-a1c0-4c54-a57f-4beaab525dcb" />
 <img width="806" height="441" alt="Capture d&#39;écran 2026-12-16 145219" src="https://github.com/user-attachments/assets/2a2e3a69-2c60-4e96-a6aa-d83618b6b11f" />
 <img width="867" height="170" alt="Capture d&#39;écran 2026-12-16 145247" src="https://github.com/user-attachments/assets/13b6f961-0859-4135-94a7-9f79181d2cce" />
@@ -204,6 +214,7 @@ COMMANDE :
 sudo docker build -t my-wordpress .
 
 SCREEN :
+
 <img width="813" height="305" alt="Capture d&#39;écran 2026-12-16 145747" src="https://github.com/user-attachments/assets/ead7ece8-c314-4358-986c-3eeb04cd845a" />
 
 Étape 5 : Lancer WordPress (restart policy + limite mémoire)
@@ -215,6 +226,7 @@ RESTART POLICY >>>> sudo docker run -d --name wordpress --network wp-net -v wp_d
 LIMITE MEMOIRE >>>> sudo docker stats --no-stream wordpress
 
 SCREEN :
+
 <img width="882" height="185" alt="Capture d&#39;écran 2026-12-16 150959" src="https://github.com/user-attachments/assets/d45558be-dbb6-4f69-b96b-ae26e3566015" />
 
 Étape 6 : Vérifications
@@ -226,6 +238,7 @@ COMMANDE :
 sudo docker network inspect wp-net
 
 SCREEN :
+
 <img width="1077" height="436" alt="Capture d&#39;écran 2026-12-16 152539" src="https://github.com/user-attachments/assets/ccc07153-c893-420b-a6f5-3ed15cde997a" />
 <img width="1200" height="575" alt="Capture d&#39;écran 2026-12-16 152553" src="https://github.com/user-attachments/assets/3b857a00-dd25-4a9b-bdf4-9857ba5deef7" />
 
@@ -236,6 +249,7 @@ docker ps
 sudo docker inspect --format '{{.State.Health.Status}}' wordpress
 
 SCREEN :
+
 <img width="805" height="471" alt="image" src="https://github.com/user-attachments/assets/ac31e4a7-b69a-4556-92a6-7d1383db234f" />
 
 RESTART POLICY :
@@ -244,6 +258,7 @@ COMMANDE :
 sudo docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' wordpress
 
 SCREEN :
+
 <img width="812" height="75" alt="Capture d&#39;écran 2026-12-16 152216" src="https://github.com/user-attachments/assets/bae38d3a-d2a4-4056-979a-d2ad06af77b8" />
 
 LIMITE MEMOIRE :
@@ -253,6 +268,7 @@ sudo docker stats --no-stream wordpress
 sudo docker inspect --format '{{.HostConfig.Memory}}' wordpress
 
 SCREEN :
+
 <img width="811" height="118" alt="Capture d&#39;écran 2026-12-16 152428" src="https://github.com/user-attachments/assets/c6b2fa6a-72e0-4e4f-90e5-6b770a1945e9" />
 
 ERREUR RENCONTREE : 
@@ -261,18 +277,21 @@ ERREUR 1 : ETAPE 2
 Lors de la vérification du site WordPress, j'ai rencontré une erreur de connexion
 
 SCREEN ERREUR :
+
 <img width="882" height="602" alt="Capture d&#39;écran 2026-12-16 150336" src="https://github.com/user-attachments/assets/65d494e2-6f69-423d-b0e3-fc9068af726e" />
 
 SOLUTION :
 Comme une erreur venais de la DATABASE, je me suis demandé si je m'étais pas trompé lors de la saisie des mdp du .env, et après vérification c'étais bien ça, donc je les corrigé et cela à refonctionner.
 
-SCREEN SOLUTION : 
+SCREEN SOLUTION :
+
 <img width="527" height="460" alt="image" src="https://github.com/user-attachments/assets/e9ebd5d4-b090-4d21-9c45-8cfe6525e592" />
 
 ERREUR 2 : ETAPE 2
 Lors de la création de l'image j'ai mal orthographié plusieurs fois les commandes dans le Dockerfiles ce qui ma donnée des erreur. mais a été corrigé.
 
 SCREEN SOUCI :
+
 <img width="862" height="512" alt="Capture d&#39;écran 2026-12-16 145344" src="https://github.com/user-attachments/assets/b5809f14-aaa8-42ee-9391-f158dc1ec837" />
 <img width="826" height="273" alt="Capture d&#39;écran 2026-12-16 145538" src="https://github.com/user-attachments/assets/8e2483b2-1b64-4bae-8b73-5eeaec9ecf9c" />
 
