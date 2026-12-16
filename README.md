@@ -324,6 +324,112 @@ SCREEN SOUCI :
 <img width="862" height="512" alt="Capture d&#39;écran 2026-12-16 145344" src="https://github.com/user-attachments/assets/b5809f14-aaa8-42ee-9391-f158dc1ec837" />
 <img width="826" height="273" alt="Capture d&#39;écran 2026-12-16 145538" src="https://github.com/user-attachments/assets/8e2483b2-1b64-4bae-8b73-5eeaec9ecf9c" />
 
+..........................................................................................................................................................................
+..........................................................................................................................................................................
+
+TP Docker Niveau 3 : ARCHITECT
+
+..........................................................................................................................................................................
+..........................................................................................................................................................................
+
+TP Docker Niveau 3 : Architect
+Objectif
+
+Décrire la stack WordPress + MySQL dans un docker-compose.yml, la lancer avec docker compose up, l'arrêter avec docker compose down, ajouter phpMyAdmin sur le port 8081, et ne pas publier le port de MySQL.
+
+..........................................................................................................................................................................
+
+Étape 1 : Le fichier docker-compose.yml
+
+ici j'ai crée un nouveaux dossier pour le tp 3, j'ai copier les fichier de config du tp 2 et crée le yaml.
+
+COMMANDE : 
+sudo docker rm -f wordpress mysql
+mkdir ~/tp3 && cd ~/tp3
+cp ~/tp2/.env .
+cp ~/tp2/.gitignore .
+
+CONTENU YAML :
+yaml
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    env_file: .env
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - wp-net
+
+  wordpress:
+    image: wordpress
+    container_name: wordpress
+    env_file: .env
+    depends_on:
+      - mysql
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - "3000:80"
+    networks:
+      - wp-net
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: phpmyadmin
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+    ports:
+      - "8081:80"
+    networks:
+      - wp-net
+
+volumes:
+  mysql_data:
+  wp_data:
+
+networks:
+  wp-net:
+
+SCREEN :
+
+<img width="763" height="247" alt="Capture d&#39;écran 2026-12-16 161849" src="https://github.com/user-attachments/assets/a1dc932a-557f-4fa7-8686-ac8c3c7ce814" />
+<img width="785" height="315" alt="Capture d&#39;écran 2026-12-16 162001" src="https://github.com/user-attachments/assets/13bd8f04-cbbf-4c8e-a9e7-6c43d0d687e0" />
+
+..........................................................................................................................................................................
+
+Étape 2 : Lancer la stack et vérifier le fonctionnement
+Ici il faut lancer le docker et voir si celui ci fonctione.
+
+COMMANDE :
+docker compose up -d
+docker compose ps
+
+SCREEN :
+
+<img width="810" height="207" alt="Capture d&#39;écran 2026-12-16 162255" src="https://github.com/user-attachments/assets/2d7630c1-5ed5-4186-a8bb-d450e05c2d30" />
+
+
+Étape 3 : Arrêter la stack
+Ici il a fallut arrêter le docker
+
+COMMANDE : 
+docker compose down
+
+SCREEN :
+
+<img width="815" height="340" alt="image" src="https://github.com/user-attachments/assets/fd694b91-9699-449b-9a9e-8db5079a0606" />
+
+ERREUR RENCONTREE : 
+
+ERREUR 1 : 
+J'ai rencontrée une erreur pourlancé le YAML car je n'avais pas installer DOCKER COMPOSE. mais un fois installé, j'ai pu lancé le conteneur.
+
+SCREEN :
+
+<img width="725" height="182" alt="image" src="https://github.com/user-attachments/assets/8a76fd51-32f1-4260-a4dc-31c9c2a32eb6" />
 
 
 
