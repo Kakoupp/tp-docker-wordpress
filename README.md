@@ -27,6 +27,7 @@ Ici le réseau a été crée via cette commande :
 (docker network create wp-net)
 
 SCREEN :
+
 <img width="813" height="167" alt="Capture d&#39;écran 2026-12-16 121955" src="https://github.com/user-attachments/assets/22538ef1-43b4-4e65-a798-d3e361a74e4d" />
 
 Étape 2 : Lancer MySQL
