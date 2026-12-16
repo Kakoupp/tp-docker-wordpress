@@ -124,8 +124,7 @@ VERIFICATION :
 <img width="1033" height="817" alt="Capture d&#39;écran 2026-12-16 125208" src="https://github.com/user-attachments/assets/2b9060c5-1b9e-4a8b-abd6-bfe0153bd15c" />
 <img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/7ef17c6b-05ea-4088-bbf0-535f06634c04" />
 
-
-ERREUR RENCONTREE
+ERREUR RENCONTREE :
 
 ERREUR 1 :
 J'ai rencontré une erreur car j'oubliais parfois d'ajouter « sudo » au début de certaines commandes. 
