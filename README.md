@@ -58,7 +58,7 @@ ERREUR SCREEN :
 Étape 3 : Lancer WordPress
 Ici il à fallut crée le conteneur WordPress.
 
-COMMANDE :
+COMMANDE EXPLICATION :
 docker run -d --name wordpress --network wp-net \
   -v wp_data:/var/www/html \
   -p 3000:80 \
@@ -68,32 +68,60 @@ docker run -d --name wordpress --network wp-net \
   -e WORDPRESS_DB_NAME=wordpress \
   wordpress
   
-COMMANDE : 
+COMMANDE EXPLICATION :
+-d : tourne en arrière-plan.
+--name wordpress : nom du conteneur.
+--network wp-net : même réseau que MySQL, pour qu'ils se parlent.
+-v wp_data:/var/www/html : garde les fichiers WordPress dans un volume.
+-p 3000:80 : accès via http://localhost:3000.
+-e WORDPRESS_DB_HOST=mysql : où trouver la base de données (le conteneur mysql).
+Les autres -e : utilisateur, mot de passe et base, identiques à ceux de MySQL.
 
 SCREEN :
+<img width="962" height="435" alt="Capture d&#39;écran 2026-12-16 124301" src="https://github.com/user-attachments/assets/cbea8268-8625-46c1-82ef-d57f7cd11649" />
 
-## Étape 4 : Installer WordPress et créer un article
-Accès via `http://localhost:3000`.
 
-![Installation](screenshots/05-install.png)
-![Article](screenshots/06-article.png)
+VERIFICATION RESEAUX ET DOCKER MySQL et Wordpress: 
+<img width="968" height="467" alt="Capture d&#39;écran 2026-12-16 124251" src="https://github.com/user-attachments/assets/e6743529-d926-4fd7-91da-6d3a501b938d" />
+<img width="975" height="202" alt="Capture d&#39;écran 2026-12-16 124310" src="https://github.com/user-attachments/assets/f4e94515-8aa9-41c1-b0f1-cad9efed4f2a" />
 
-## Étape 5 : Arrêter puis supprimer les conteneurs
-```bash
+Étape 4 : Installer WordPress et créer un article
+
+Ici je suis aller sur une page web et j'ai lancée cette recherche : http://localhost:3000.
+Puis j'ai installer WordPress et crée un article.
+
+SCREEN :
+<img width="1015" height="762" alt="Capture d&#39;écran 2026-12-16 124349" src="https://github.com/user-attachments/assets/8135f4b7-c381-4de0-a659-a9fc20cda8c3" />
+<img width="787" height="723" alt="Capture d&#39;écran 2026-12-16 124928" src="https://github.com/user-attachments/assets/6680a6da-918f-45ce-ad12-a58180be1afd" />
+<img width="792" height="360" alt="Capture d&#39;écran 2026-12-16 124955" src="https://github.com/user-attachments/assets/f53e18a8-0b97-48d8-80ab-9f0f15a948f4" />
+<img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/06c523f5-ff13-4b2a-a924-45262a83f11e" />
+
+Étape 5 : Arrêter puis supprimer les conteneurs
+Ici pour le test de sauvegarde des donnée persistante, il à fallut supprimer les docker et vérifié que les volume y sont encore mais plus les docker.
+
+COMMANDE :
 docker stop wordpress mysql
 docker rm wordpress mysql
 docker ps -a
 docker volume ls
-```
-Les conteneurs ont disparu mais les volumes sont toujours là.
 
-![Suppression](screenshots/07-stop-rm.png)
+SCREEN :
+<img width="968" height="503" alt="Capture d&#39;écran 2026-12-16 124637" src="https://github.com/user-attachments/assets/5f7fb516-73b4-4be4-9e56-c31b2255ccaa" />
 
-## Étape 6 : Relancer et vérifier
-Mêmes commandes que les étapes 2 et 3.
+Étape 6 : Relancer et vérifier
+Ici il à fallut recrée les docker et vérifié que tout refonctionne comme avant.
 
-![Relance](screenshots/08-relance.png)
-![Article retrouvé](screenshots/09-final.png)
+COMMANDE :
+<img width="973" height="456" alt="Capture d&#39;écran 2026-12-16 124731" src="https://github.com/user-attachments/assets/579f510e-7d2a-4df6-8b7d-73237497d6de" />
+<img width="991" height="122" alt="Capture d&#39;écran 2026-12-16 124739" src="https://github.com/user-attachments/assets/fb5d2eb7-5815-40ee-907a-6bce93be176c" />
+<img width="981" height="318" alt="Capture d&#39;écran 2026-12-16 124750" src="https://github.com/user-attachments/assets/a65e6f7d-c8cb-4b66-baa8-2c387b6e2c98" />
+
+VERIFICATION : 
+<img width="1033" height="817" alt="Capture d&#39;écran 2026-12-16 125208" src="https://github.com/user-attachments/assets/2b9060c5-1b9e-4a8b-abd6-bfe0153bd15c" />
+<img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/7ef17c6b-05ea-4088-bbf0-535f06634c04" />
+
+
+
 
 ## Erreurs rencontrées
 
