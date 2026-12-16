@@ -121,33 +121,9 @@ VERIFICATION :
 <img width="1036" height="760" alt="Capture d&#39;écran 2026-12-16 125412" src="https://github.com/user-attachments/assets/7ef17c6b-05ea-4088-bbf0-535f06634c04" />
 
 
+ERREUR RENCONTREE
 
-
-## Erreurs rencontrées
-
-### Erreur 1 : `hello world` avec un espace
-- **Commande** : `docker run hello world`
-- **Message** : `Unable to find image 'hello:latest' locally`
-- **Cause** : l'espace fait que Docker lit `hello` comme l'image et `world` comme commande.
-- **Correction** : `docker run hello-world`
-
-### Erreur 2 : permission denied
-- **Commande** : `docker run hello-world` (sans sudo)
-- **Message** : `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock`
-- **Cause** : mon utilisateur n'est pas dans le groupe `docker`.
-- **Correction** : `sudo` ou `sudo usermod -aG docker $USER`
-
-### Erreur 3 : `docker rm` avec le nom de l'image
-- **Commande** : `sudo docker rm hello-world`
-- **Message** : `No such container: hello-world`
-- **Cause** : `docker rm` attend le nom ou l'ID du **conteneur**, pas de l'image.
-- **Correction** : `docker rm musing_bhaskara` (nom trouvé avec `docker ps -a`)
-
-### Erreur 4 : test de persistance sans contenu
-(Racontez ce qui s'est passé : vous avez supprimé les conteneurs avant
-d'avoir installé WordPress et créé un article, donc rien à retrouver.
-Correction : installer, créer l'article, puis refaire le test.)
-
+J'ai rencontrée une erreur ou je ne m'était pas 
 ## Conclusion
 (2-3 phrases : ce que vous avez compris sur les volumes et les réseaux.)
 
