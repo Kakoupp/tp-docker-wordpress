@@ -27,7 +27,7 @@ conteneurs.
 Étape 1 : Créer le réseau
 
 Ici le réseau a été crée via cette commande :
-(docker network create wp-net)
+docker network create wp-net
 
 SCREEN :
 
@@ -39,13 +39,13 @@ SCREEN :
 Ici il a fallu crée un conteneur et les volumes et le mdp de Mysql
 
 COMMANDE : 
-(docker run -d --name mysql --network wp-net \
+docker run -d --name mysql --network wp-net \
   -v mysql_data:/var/lib/mysql \
   -e MYSQL_ROOT_PASSWORD=<mot_de_passe> \
   -e MYSQL_DATABASE=wordpress \
   -e MYSQL_USER=wpuser \
   -e MYSQL_PASSWORD=<mot_de_passe> \
-  mysql:8.0)
+  mysql:8.0
 
   EXPLICATION :
   docker run -d : crée et démarre le conteneur en arrière-plan.
@@ -72,7 +72,7 @@ ERREUR SCREEN :
 Étape 3 : Lancer WordPress
 Ici il a fallu crée le conteneur WordPress.
 
-COMMANDE EXPLICATION :
+COMMANDE :
 docker run -d --name wordpress --network wp-net \
   -v wp_data:/var/www/html \
   -p 3000:80 \
